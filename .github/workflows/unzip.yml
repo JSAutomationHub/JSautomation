@@ -1,1 +1,19 @@
-
+name: unzip
+on:
+  push:
+    paths: [js-website.zip, .github/workflows/unzip.yml]
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o js-website.zip
+          rm js-website.zip
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m "Unzip website"
+          git push
