@@ -1,7 +1,7 @@
 name: unzip
 on:
   push:
-    paths: [js-website.zip, .github/workflows/unzip.yml]
+    paths: [.github/workflows/unzip.yml]
 permissions:
   contents: write
 jobs:
@@ -10,10 +10,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          unzip -o js-website.zip
-          rm js-website.zip
+          mkdir -p src public supabase
+          git mv Admin.tsx App.tsx main.tsx supabase.ts index.css src/
+          git mv founder.jpg glow.svg js-premium-icon.png logo-clear.svg robots.txt public/
+          git mv schema.sql supabase/
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git add -A
-          git commit -m "Unzip website"
+          git commit -m "Sort files into folders"
           git push
