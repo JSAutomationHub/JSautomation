@@ -1,0 +1,13 @@
+@import "tailwindcss";
+@theme { --font-sans:'Source Sans 3',system-ui,sans-serif; --font-serif:'Source Serif 4',Georgia,serif; }
+html{scroll-behavior:smooth}
+body{background:#060B1C url(/glow.svg) center top/1440px 1400px repeat-y;color:#C9D6EA;font-family:var(--font-sans)}
+h1,h2,h3{font-family:var(--font-serif);color:#fff}
+@layer components{
+.btn{@apply inline-block rounded-full border border-white/30 px-7 py-4 font-bold text-white transition hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-white disabled:opacity-60}
+.b1{background:linear-gradient(135deg,#1668C9,#6D3FD6);box-shadow:0 0 30px rgb(124 92 250/.7)}
+.b2{background:linear-gradient(135deg,#0B7A5E,#0E7490);box-shadow:0 0 30px rgb(20 184 166/.7)}
+.card{@apply rounded-2xl border-t-4 border-cyan-400 bg-[#132042]/75 p-5}
+.field{@apply w-full rounded-lg border border-white/20 bg-[#0d1733] p-3 text-white}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
